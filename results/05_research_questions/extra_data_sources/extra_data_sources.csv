@@ -1,0 +1,19 @@
+model,RMSE,change_vs_reference,change_pct,ci95_low,ci95_high,significant,reference,horizon_h
++ satellite smoke (yesterday's map),3.6247,0.0006,0.017,-0.001,0.008,False,19 environmental inputs,1
++ mixing height,3.6267,0.0026,0.0705,-0.003,0.017,False,19 environmental inputs,1
++ rain,3.6212,-0.0029,-0.0814,-0.006,0.003,False,19 environmental inputs,1
++ air pressure,3.6083,-0.0158,-0.4359,-0.021,0.001,False,19 environmental inputs,1
++ weather forecast (short-range),3.6086,-0.0155,-0.427,-0.031,-0.005,True,19 environmental inputs,1
++ weather forecast (issued day before),3.6117,-0.0124,-0.3438,-0.019,0.027,False,19 environmental inputs,1
++ satellite smoke (yesterday's map),5.5498,-0.0094,-0.1682,-0.026,0.01,False,19 environmental inputs,6
++ mixing height,5.5261,-0.0331,-0.5941,-0.082,0.011,False,19 environmental inputs,6
++ rain,5.5377,-0.0215,-0.3857,-0.037,-0.001,True,19 environmental inputs,6
++ air pressure,5.484,-0.0752,-1.3512,-0.136,-0.019,True,19 environmental inputs,6
++ weather forecast (short-range),5.2529,-0.3063,-5.5084,-0.52,-0.18,True,19 environmental inputs,6
++ weather forecast (issued day before),5.38,-0.1792,-3.2222,-0.319,-0.06,True,19 environmental inputs,6
++ satellite smoke (yesterday's map),6.4406,0.0989,1.56,0.033,0.198,True,19 environmental inputs,12
++ mixing height,6.2139,-0.1278,-2.0152,-0.271,-0.011,True,19 environmental inputs,12
++ rain,6.3478,0.0061,0.0966,-0.006,0.019,False,19 environmental inputs,12
++ air pressure,6.2117,-0.13,-2.0507,-0.272,-0.041,True,19 environmental inputs,12
++ weather forecast (short-range),5.6478,-0.6939,-10.9421,-1.078,-0.424,True,19 environmental inputs,12
++ weather forecast (issued day before),5.9511,-0.3906,-6.1594,-0.715,-0.158,True,19 environmental inputs,12

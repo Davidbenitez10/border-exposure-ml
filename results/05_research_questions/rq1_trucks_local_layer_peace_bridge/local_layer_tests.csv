@@ -1,0 +1,5 @@
+test,value,ci95_low,ci95_high,significant,unit,hours
+weekday_minus_weekend,0.9171,0.6541,1.1663,True,ug/m3,8626
+per_100_trucks,0.7475,0.5362,0.9677,True,ug/m3 per 100 trucks/h,8626
+from_plaza_minus_other,0.5203,0.3065,0.7612,True,ug/m3,8626
+corr_after_clock,0.1037,0.0241,0.2003,True,correlation,8626

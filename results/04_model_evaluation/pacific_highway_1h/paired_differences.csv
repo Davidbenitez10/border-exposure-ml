@@ -1,0 +1,11 @@
+model,minus,metric,difference,ci95_low,ci95_high,significant
+model_with_trucks,model_no_trucks,RMSE,0.00621,-0.00151,0.01822,False
+model_with_trucks,model_no_trucks,F1,0.00333,-0.00652,0.01291,False
+model_with_trucks,model_no_trucks,recall_TPR,-0.00122,-0.01477,0.01528,False
+model_with_trucks,model_no_trucks,false_alarm_rate_FPR,-0.00241,-0.00626,0.00113,False
+model_with_trucks,model_no_trucks,AP,0.0015,-0.0013,0.00489,False
+model_no_trucks,persistence,RMSE,-0.22224,-0.34457,-0.07129,True
+model_no_trucks,persistence,F1,-0.02468,-0.04555,0.00054,False
+model_no_trucks,persistence,recall_TPR,0.12821,0.09072,0.17184,True
+model_no_trucks,persistence,false_alarm_rate_FPR,0.05541,0.03985,0.0765,True
+model_no_trucks,persistence,AP,0.05699,0.04049,0.07073,True

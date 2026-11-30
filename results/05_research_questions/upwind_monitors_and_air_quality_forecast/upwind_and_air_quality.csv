@@ -1,0 +1,22 @@
+model,RMSE,change_vs_reference,change_pct,ci95_low,ci95_high,significant,reference,horizon_h
++ Rio Grande Valley,3.5845,-0.0396,-1.0923,-0.074,-0.025,True,19 environmental inputs,1
++ Corpus Christi coast,3.5922,-0.0319,-0.8815,-0.045,-0.001,True,19 environmental inputs,1
++ Eagle Pass,3.627,0.0029,0.0787,-0.034,0.009,False,19 environmental inputs,1
++ San Antonio,3.5991,-0.025,-0.6914,-0.033,0.008,False,19 environmental inputs,1
++ all 4 upwind regions,3.5749,-0.0492,-1.3566,-0.085,-0.017,True,19 environmental inputs,1
++ CAMS air-quality forecast,3.607,-0.0171,-0.4718,-0.042,-0.004,True,19 environmental inputs,1
++ upwind + CAMS,3.5685,-0.0556,-1.5333,-0.096,-0.023,True,19 environmental inputs,1
++ Rio Grande Valley,5.2155,-0.3437,-6.1824,-0.62,-0.148,True,19 environmental inputs,6
++ Corpus Christi coast,5.4297,-0.1295,-2.3287,-0.317,0.071,False,19 environmental inputs,6
++ Eagle Pass,5.5292,-0.03,-0.5395,-0.104,0.039,False,19 environmental inputs,6
++ San Antonio,5.5199,-0.0393,-0.7064,-0.198,0.111,False,19 environmental inputs,6
++ all 4 upwind regions,5.2471,-0.3121,-5.6143,-0.583,-0.104,True,19 environmental inputs,6
++ CAMS air-quality forecast,5.2765,-0.2827,-5.0837,-0.557,-0.097,True,19 environmental inputs,6
++ upwind + CAMS,5.0921,-0.4671,-8.4022,-0.773,-0.296,True,19 environmental inputs,6
++ Rio Grande Valley,5.8886,-0.4531,-7.1452,-0.828,-0.173,True,19 environmental inputs,12
++ Corpus Christi coast,6.1225,-0.2192,-3.4565,-0.434,-0.02,True,19 environmental inputs,12
++ Eagle Pass,6.2936,-0.0481,-0.7585,-0.14,0.038,False,19 environmental inputs,12
++ San Antonio,6.3133,-0.0284,-0.4484,-0.183,0.11,False,19 environmental inputs,12
++ all 4 upwind regions,5.9187,-0.423,-6.6697,-0.814,-0.168,True,19 environmental inputs,12
++ CAMS air-quality forecast,5.7208,-0.6209,-9.7904,-1.062,-0.295,True,19 environmental inputs,12
++ upwind + CAMS,5.5956,-0.7461,-11.7649,-1.257,-0.395,True,19 environmental inputs,12

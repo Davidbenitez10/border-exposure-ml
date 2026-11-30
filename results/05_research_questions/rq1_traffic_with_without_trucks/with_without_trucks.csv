@@ -1,0 +1,26 @@
+horizon_h,inputs,RMSE_without_trucks,RMSE_with_trucks,truck_effect,truck_effect_ci95,trucks_help,trucks_hurt,R2_without_trucks,R2_with_trucks,better_than_persistence_pct
+1,A. PM2.5 + clock (no weather),3.6978,3.6986,0.0007,"[-0.007, 0.006]",False,False,0.7522,0.7521,8.188
+1,B. + current weather (sensor model),3.6241,3.6231,-0.001,"[-0.005, 0.006]",False,False,0.762,0.7621,10.0182
+1,C. + weather forecast,3.6117,3.6049,-0.0067,"[-0.014, 0.000]",False,False,0.7636,0.7645,10.3276
+1,D. + upwind monitors + air-quality forecast,3.5685,3.5694,0.0008,"[-0.004, 0.009]",False,False,0.7692,0.7691,11.3979
+1,E. everything (early-warning model),3.5683,3.5694,0.0012,"[-0.005, 0.005]",False,False,0.7692,0.7691,11.405
+3,A. PM2.5 + clock (no weather),4.8071,4.805,-0.0021,"[-0.012, 0.011]",False,False,0.5815,0.5818,12.1567
+3,B. + current weather (sensor model),4.7485,4.7328,-0.0157,"[-0.022, -0.004]",True,False,0.5916,0.5943,13.2275
+3,C. + weather forecast,4.6951,4.6885,-0.0066,"[-0.014, 0.002]",False,False,0.6007,0.6019,14.2033
+3,D. + upwind monitors + air-quality forecast,4.5198,4.5217,0.0019,"[-0.007, 0.011]",False,False,0.63,0.6297,17.4062
+3,E. everything (early-warning model),4.519,4.5221,0.0031,"[-0.004, 0.013]",False,False,0.6301,0.6296,17.4209
+6,A. PM2.5 + clock (no weather),5.7155,5.6818,-0.0337,"[-0.060, -0.007]",True,False,0.4098,0.4167,14.8491
+6,B. + current weather (sensor model),5.5592,5.5591,-0.0,"[-0.018, 0.026]",False,False,0.4416,0.4417,17.1786
+6,C. + weather forecast,5.38,5.3631,-0.017,"[-0.031, -0.004]",True,False,0.4771,0.4803,19.8473
+6,D. + upwind monitors + air-quality forecast,5.0921,5.0813,-0.0108,"[-0.019, 0.000]",False,False,0.5315,0.5335,24.1374
+6,E. everything (early-warning model),5.0893,5.0654,-0.0239,"[-0.040, -0.008]",True,False,0.532,0.5364,24.1791
+12,A. PM2.5 + clock (no weather),6.5802,6.5442,-0.0361,"[-0.082, 0.003]",False,False,0.2174,0.2259,15.7164
+12,B. + current weather (sensor model),6.3417,6.2991,-0.0426,"[-0.084, -0.013]",True,False,0.2731,0.2828,18.7716
+12,C. + weather forecast,5.9511,5.9568,0.0057,"[-0.014, 0.025]",False,False,0.3599,0.3587,23.7747
+12,D. + upwind monitors + air-quality forecast,5.5956,5.5943,-0.0013,"[-0.018, 0.014]",False,False,0.4341,0.4343,28.328
+12,E. everything (early-warning model),5.4867,5.4752,-0.0114,"[-0.029, 0.006]",False,False,0.4559,0.4582,29.7234
+24,A. PM2.5 + clock (no weather),7.1055,7.084,-0.0214,"[-0.056, 0.006]",False,False,0.0949,0.1004,5.2677
+24,B. + current weather (sensor model),6.9079,6.8819,-0.026,"[-0.065, 0.007]",False,False,0.1445,0.151,7.9012
+24,C. + weather forecast,6.2643,6.2569,-0.0074,"[-0.026, 0.012]",False,False,0.2965,0.2982,16.4829
+24,D. + upwind monitors + air-quality forecast,5.9954,6.004,0.0086,"[-0.005, 0.027]",False,False,0.3556,0.3538,20.0673
+24,E. everything (early-warning model),5.6769,5.6736,-0.0032,"[-0.018, 0.013]",False,False,0.4223,0.4229,24.314

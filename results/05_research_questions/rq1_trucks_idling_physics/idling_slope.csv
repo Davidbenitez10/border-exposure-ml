@@ -1,0 +1,3 @@
+item,value,ci95_low,ci95_high,significant,note
+slope: µg/m³ added per unit idling load,2.5047,1.6352,3.4745,True,unit = (100 trucks to U.S. per hour) / (wind m/s) x downwind weight
+"example: 250 trucks/h, wind 3 m/s straight from the plaza",2.0873,1.3627,2.8954,True,µg/m³

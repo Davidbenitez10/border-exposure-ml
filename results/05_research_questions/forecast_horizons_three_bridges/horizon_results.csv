@@ -1,0 +1,25 @@
+site,horizon_h,test_hours,RMSE_model,RMSE_persistence,RMSE_typical_day,R2_model,better_than_persistence_pct,beats_persistence,better_than_typical_day_pct,beats_typical_day
+"World Trade Bridge (Laredo, TX)",1,6770,3.6241,4.0276,8.8346,0.762,10.0182,True,58.9782,True
+"World Trade Bridge (Laredo, TX)",2,6750,4.2684,4.8286,8.836,0.6698,11.6024,True,51.6931,True
+"World Trade Bridge (Laredo, TX)",3,6740,4.7485,5.4724,8.845,0.5916,13.2275,True,46.3142,True
+"World Trade Bridge (Laredo, TX)",6,6720,5.5592,6.7122,8.8764,0.4416,17.1786,True,37.3711,True
+"World Trade Bridge (Laredo, TX)",9,6705,5.9976,7.3527,8.8959,0.3496,18.4304,True,32.5804,True
+"World Trade Bridge (Laredo, TX)",12,6690,6.3417,7.8073,8.9354,0.2731,18.7716,True,29.0268,True
+"World Trade Bridge (Laredo, TX)",18,6655,6.7519,7.9087,9.0417,0.1792,14.628,True,25.3257,True
+"World Trade Bridge (Laredo, TX)",24,6630,6.9079,7.5006,9.1604,0.1445,7.9012,True,24.5894,True
+"Peace Bridge (Buffalo, NY)",1,5345,3.069,3.4299,6.006,0.7253,10.5206,True,48.9008,True
+"Peace Bridge (Buffalo, NY)",2,5330,3.752,4.2129,6.0006,0.5888,10.9405,True,37.4734,True
+"Peace Bridge (Buffalo, NY)",3,5325,4.1128,4.6332,5.9848,0.5029,11.2326,True,31.2796,True
+"Peace Bridge (Buffalo, NY)",6,5310,4.629,5.4303,5.9152,0.3536,14.7561,True,21.7436,True
+"Peace Bridge (Buffalo, NY)",9,5300,4.8823,5.8963,5.9026,0.2733,17.1974,True,17.2853,True
+"Peace Bridge (Buffalo, NY)",12,5295,5.1243,6.1153,5.9331,0.2047,16.206,True,13.6323,True
+"Peace Bridge (Buffalo, NY)",18,5290,5.4549,6.4154,6.0139,0.1207,14.9717,True,9.2956,True
+"Peace Bridge (Buffalo, NY)",24,5285,5.5954,6.4864,6.006,0.0656,13.7364,True,6.8363,True
+"Pacific Highway (Blaine, WA)",1,7045,2.3676,2.5899,3.653,0.5693,8.5809,True,35.1867,True
+"Pacific Highway (Blaine, WA)",2,7035,2.7613,3.2592,3.6506,0.4135,15.2765,True,24.3595,True
+"Pacific Highway (Blaine, WA)",3,7035,2.8772,3.4914,3.6513,0.3634,17.5913,True,21.1995,True
+"Pacific Highway (Blaine, WA)",6,7020,3.0938,4.0515,3.6595,0.2661,23.6367,True,15.4571,True
+"Pacific Highway (Blaine, WA)",9,7005,3.1864,4.3893,3.6642,0.2218,27.4055,True,13.041,True
+"Pacific Highway (Blaine, WA)",12,6995,3.2339,4.5218,3.6631,0.1976,28.4812,True,11.7161,True
+"Pacific Highway (Blaine, WA)",18,6980,3.3074,4.4944,3.667,0.1636,26.4109,True,9.8061,True
+"Pacific Highway (Blaine, WA)",24,6965,3.3542,4.225,3.6655,0.1379,20.6106,True,8.4938,True

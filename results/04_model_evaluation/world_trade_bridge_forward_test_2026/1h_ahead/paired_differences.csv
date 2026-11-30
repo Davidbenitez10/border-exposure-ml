@@ -1,0 +1,6 @@
+model,minus,metric,difference,ci95_low,ci95_high,significant
+sensor_model,persistence,RMSE,-0.64396,-0.75837,-0.52078,True
+sensor_model,persistence,F1,0.0592,-0.0315,0.19798,False
+sensor_model,persistence,recall_TPR,0.14458,0.02453,0.33333,True
+sensor_model,persistence,false_alarm_rate_FPR,0.00468,-0.0013,0.01303,False
+sensor_model,persistence,AP,0.0599,0.00267,0.08229,True

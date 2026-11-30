@@ -1,0 +1,32 @@
+{
+  "calibration": {
+    "a": 0.908123306311918,
+    "b": 0.008768152064770449,
+    "c": -0.8481492505106651,
+    "hours": 504,
+    "rmse_raw": 15.907484962650578,
+    "rmse_calibrated": 0.6008195484035509,
+    "r2": 0.9835074573221333
+  },
+  "hour": {
+    "pm25_raw": 18.486596875320405,
+    "pm25_calibrated": 10.368637905731605,
+    "rh": 70.0,
+    "n_valid": 11,
+    "n_total": 12,
+    "flags": 9
+  },
+  "payload_hex": "0126e70000b900680046520b09",
+  "payload_bytes": 13,
+  "decoded": {
+    "node_id": 1,
+    "hour_utc": "2026-10-01 14:00:00+00:00",
+    "pm25_raw": 18.5,
+    "pm25_calibrated": 10.4,
+    "rh": 70,
+    "battery_pct": 82,
+    "n_valid": 11,
+    "flags": 9,
+    "complete": true
+  }
+}

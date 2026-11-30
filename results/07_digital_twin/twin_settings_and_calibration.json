@@ -1,0 +1,64 @@
+{
+  "window_local": "2026-09-22 .. 2026-11-06",
+  "model": "sensor_model_1h",
+  "trained_on": "2024-01-01 00:00 CST .. 2025-12-31 22:00 CST",
+  "calibration": {
+    "Node 1 - beside CAMS 313 (co-located)": {
+      "a": 0.9542,
+      "b": 0.0046,
+      "c": -0.7922,
+      "hours": 445.0,
+      "rmse_raw": 11.6132,
+      "rmse_calibrated": 0.3562,
+      "r2": 0.9975
+    },
+    "Node 2 - truck queue": {
+      "a": 1.0326,
+      "b": 0.0114,
+      "c": -1.5417,
+      "hours": 445.0,
+      "rmse_raw": 10.2695,
+      "rmse_calibrated": 0.3385,
+      "r2": 0.9977
+    },
+    "Node 3 - partly shaded": {
+      "a": 0.9135,
+      "b": 0.0038,
+      "c": -0.5917,
+      "hours": 445.0,
+      "rmse_raw": 12.4746,
+      "rmse_calibrated": 0.2962,
+      "r2": 0.9983
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Node 1 - beside CAMS 313 (co-located)",
+      "pm_factor": 1.0,
+      "unit_gain": 1.05,
+      "unit_offset": 0.8,
+      "shade": 1.0
+    },
+    {
+      "id": 2,
+      "name": "Node 2 - truck queue",
+      "pm_factor": 1.15,
+      "unit_gain": 0.97,
+      "unit_offset": 1.2,
+      "shade": 1.0
+    },
+    {
+      "id": 3,
+      "name": "Node 3 - partly shaded",
+      "pm_factor": 0.9,
+      "unit_gain": 1.1,
+      "unit_offset": 0.5,
+      "shade": 0.25
+    }
+  ],
+  "packet_loss": 0.03,
+  "firmware": "careful_firmware",
+  "solar_efficiency": 0.6,
+  "battery_Wh": 25.2
+}

@@ -1,0 +1,6 @@
+model,minus,metric,difference,ci95_low,ci95_high,significant
+early_warning_model,persistence,RMSE,-1.6472,-2.00107,-1.42984,True
+early_warning_model,persistence,F1,0.00673,-0.08464,0.09751,False
+early_warning_model,persistence,recall_TPR,-0.12096,-0.21136,-0.01566,True
+early_warning_model,persistence,false_alarm_rate_FPR,-0.04443,-0.06417,-0.02907,True
+early_warning_model,persistence,AP,0.19413,0.12889,0.25445,True

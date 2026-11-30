@@ -1,0 +1,7 @@
+bin,hours,idle_load_mean,local_layer_mean,trucks_us_mean,wind_mean,fitted
+no idling load (wind away / no trucks),2151,0.0,0.876,70.78,3.747,0.876
+quintile 1,1295,0.015,0.175,23.002,5.577,0.915
+quintile 2,1295,0.044,0.881,36.407,5.027,0.987
+quintile 3,1295,0.091,1.183,64.755,5.104,1.103
+quintile 4,1295,0.163,1.588,102.439,5.379,1.285
+quintile 5,1295,0.333,2.307,126.644,3.704,1.711

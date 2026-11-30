@@ -1,0 +1,11 @@
+model,RMSE,R2,change_vs_reference,change_pct,ci95_low,ci95_high,significant,reference,better_than_persistence_pct,site,idling_trucks
++ truck counts,3.0675,0.7256,-0.0015,-0.0496,-0.0093,0.0069,False,sensor inputs (no trucks),10.565,"Peace Bridge (Buffalo, NY)",counts (wait not measured)
++ idling physics,3.069,0.7253,-0.0,-0.0007,-0.01,0.0079,False,sensor inputs (no trucks),10.5212,"Peace Bridge (Buffalo, NY)",counts (wait not measured)
++ truck data + idling physics,3.0697,0.7252,0.0007,0.0227,-0.0085,0.0084,False,sensor inputs (no trucks),10.5003,"Peace Bridge (Buffalo, NY)",counts (wait not measured)
++ idling physics,3.069,0.7253,0.0015,0.0489,-0.0085,0.0106,False,+ truck counts,10.5212,"Peace Bridge (Buffalo, NY)",counts (wait not measured)
++ truck data + idling physics,3.0697,0.7252,0.0022,0.0724,-0.0057,0.0093,False,+ truck counts,10.5003,"Peace Bridge (Buffalo, NY)",counts (wait not measured)
++ truck counts & waits,2.3738,0.5671,0.0062,0.2622,-0.0015,0.0188,False,sensor inputs (no trucks),8.3413,"Pacific Highway (Blaine, WA)",Little's law: counts x measured wait
++ idling physics,2.3702,0.5684,0.0026,0.1097,-0.0006,0.0058,False,sensor inputs (no trucks),8.4807,"Pacific Highway (Blaine, WA)",Little's law: counts x measured wait
++ truck data + idling physics,2.3795,0.565,0.0119,0.5006,-0.0008,0.0344,False,sensor inputs (no trucks),8.1233,"Pacific Highway (Blaine, WA)",Little's law: counts x measured wait
++ idling physics,2.3702,0.5684,-0.0036,-0.1521,-0.0136,0.0023,False,+ truck counts & waits,8.4807,"Pacific Highway (Blaine, WA)",Little's law: counts x measured wait
++ truck data + idling physics,2.3795,0.565,0.0056,0.2378,-0.0017,0.0173,False,+ truck counts & waits,8.1233,"Pacific Highway (Blaine, WA)",Little's law: counts x measured wait

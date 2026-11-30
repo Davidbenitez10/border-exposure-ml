@@ -1,0 +1,45 @@
+firmware,solar,policy,energy_Wh_per_day,solar_Wh_per_day,battery_min_pct,dead_hours,high_hours,pct_high_hours_sampled_fast,pct_onset_hours_sampled_fast,mean_interval_high_hours_min,mean_interval_clean_hours_min,samples_per_day,energy_saved_vs_1min_pct
+careful_firmware,realistic,fixed 1 min,7.747,17.771,43.467,0,719,100.0,100.0,1.0,1.0,1440.0,0.0
+careful_firmware,realistic,fixed 2 min,3.895,17.771,75.396,0,719,100.0,100.0,2.0,2.0,720.0,49.723
+careful_firmware,realistic,fixed 5 min,1.585,17.771,78.166,0,719,0.0,0.0,5.0,5.0,288.0,79.545
+careful_firmware,realistic,fixed 10 min,0.815,17.771,79.057,0,719,0.0,0.0,10.0,10.0,144.0,89.486
+careful_firmware,realistic,fixed 15 min,0.558,17.771,79.354,0,719,0.0,0.0,15.0,15.0,96.0,92.8
+careful_firmware,realistic,adaptive,1.38,17.771,79.169,0,719,56.467,0.0,3.492,8.196,249.703,82.189
+careful_firmware,realistic,adaptive+alert,1.868,17.771,79.169,0,719,75.382,37.097,2.406,8.027,341.009,75.884
+careful_firmware,realistic,final,2.164,17.771,79.169,0,719,87.761,52.688,1.829,7.801,396.198,72.073
+careful_firmware,realistic,final+fallback,2.701,17.771,79.169,0,719,87.761,52.688,1.829,7.804,496.637,65.138
+careful_firmware,realistic,final-no-escalation,2.062,17.771,79.169,0,719,83.31,48.387,2.044,7.883,377.135,73.389
+careful_firmware,realistic,final-no-hysteresis,1.998,17.771,79.169,0,719,83.727,37.097,2.071,7.955,365.226,74.212
+careful_firmware,pessimistic,fixed 1 min,7.747,11.847,0.222,0,719,100.0,100.0,1.0,1.0,1440.0,0.0
+careful_firmware,pessimistic,fixed 2 min,3.895,11.847,75.213,0,719,100.0,100.0,2.0,2.0,720.0,49.723
+careful_firmware,pessimistic,fixed 5 min,1.585,11.847,78.166,0,719,0.0,0.0,5.0,5.0,288.0,79.545
+careful_firmware,pessimistic,fixed 10 min,0.815,11.847,79.057,0,719,0.0,0.0,10.0,10.0,144.0,89.486
+careful_firmware,pessimistic,fixed 15 min,0.558,11.847,79.354,0,719,0.0,0.0,15.0,15.0,96.0,92.8
+careful_firmware,pessimistic,adaptive,1.38,11.847,79.169,0,719,56.467,0.0,3.492,8.196,249.703,82.189
+careful_firmware,pessimistic,adaptive+alert,1.868,11.847,79.169,0,719,75.382,37.097,2.406,8.027,341.009,75.884
+careful_firmware,pessimistic,final,2.164,11.847,79.169,0,719,87.761,52.688,1.829,7.801,396.198,72.073
+careful_firmware,pessimistic,final+fallback,2.701,11.847,79.169,0,719,87.761,52.688,1.829,7.804,496.637,65.138
+careful_firmware,pessimistic,final-no-escalation,2.062,11.847,79.169,0,719,83.31,48.387,2.044,7.883,377.135,73.389
+careful_firmware,pessimistic,final-no-hysteresis,1.998,11.847,79.169,0,719,83.727,37.097,2.071,7.955,365.226,74.212
+simple_firmware,realistic,fixed 1 min,10.505,17.771,0.092,12,719,100.0,100.0,1.0,1.117,1437.662,0.0
+simple_firmware,realistic,fixed 2 min,5.435,17.771,73.359,0,719,100.0,100.0,2.0,2.0,720.0,48.262
+simple_firmware,realistic,fixed 5 min,2.39,17.771,77.234,0,719,0.0,0.0,5.0,5.0,288.0,77.249
+simple_firmware,realistic,fixed 10 min,1.375,17.771,78.409,0,719,0.0,0.0,10.0,10.0,144.0,86.911
+simple_firmware,realistic,fixed 15 min,1.037,17.771,78.8,0,719,0.0,0.0,15.0,15.0,96.0,90.132
+simple_firmware,realistic,adaptive,2.12,17.771,78.556,0,719,56.467,0.0,3.492,8.196,249.703,79.818
+simple_firmware,realistic,adaptive+alert,2.765,17.771,74.503,0,719,75.382,37.097,2.406,8.027,341.009,73.679
+simple_firmware,realistic,final,3.155,17.771,74.503,0,719,87.761,52.688,1.829,7.801,396.198,69.971
+simple_firmware,realistic,final+fallback,3.864,17.771,74.503,0,719,87.761,52.688,1.829,7.804,496.637,63.222
+simple_firmware,realistic,final-no-escalation,3.02,17.771,74.503,0,719,83.31,48.387,2.044,7.883,377.135,71.252
+simple_firmware,realistic,final-no-hysteresis,2.936,17.771,74.503,0,719,83.727,37.097,2.071,7.955,365.226,72.052
+simple_firmware,pessimistic,fixed 1 min,10.277,11.847,0.03,172,719,100.0,100.0,1.0,2.677,1406.494,0.0
+simple_firmware,pessimistic,fixed 2 min,5.435,11.847,56.278,0,719,100.0,100.0,2.0,2.0,720.0,47.116
+simple_firmware,pessimistic,fixed 5 min,2.39,11.847,77.204,0,719,0.0,0.0,5.0,5.0,288.0,76.745
+simple_firmware,pessimistic,fixed 10 min,1.375,11.847,78.409,0,719,0.0,0.0,10.0,10.0,144.0,86.621
+simple_firmware,pessimistic,fixed 15 min,1.037,11.847,78.8,0,719,0.0,0.0,15.0,15.0,96.0,89.913
+simple_firmware,pessimistic,adaptive,2.12,11.847,78.556,0,719,56.467,0.0,3.492,8.196,249.703,79.371
+simple_firmware,pessimistic,adaptive+alert,2.765,11.847,73.143,0,719,75.382,37.097,2.406,8.027,341.009,73.096
+simple_firmware,pessimistic,final,3.155,11.847,73.143,0,719,87.761,52.688,1.829,7.801,396.198,69.306
+simple_firmware,pessimistic,final+fallback,3.864,11.847,73.143,0,719,87.761,52.688,1.829,7.804,496.637,62.407
+simple_firmware,pessimistic,final-no-escalation,3.02,11.847,73.143,0,719,83.31,48.387,2.044,7.883,377.135,70.615
+simple_firmware,pessimistic,final-no-hysteresis,2.936,11.847,73.143,0,719,83.727,37.097,2.071,7.955,365.226,71.433

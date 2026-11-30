@@ -1,0 +1,5 @@
+model,RMSE,R2,change_vs_reference,change_pct,ci95_low,ci95_high,significant,reference,better_than_persistence_pct,horizon_h
+perfect forecast,3.6087,0.764,-0.0154,-0.4262,-0.032,-0.006,True,current weather (19 inputs),10.4007,1
+perfect forecast,4.6269,0.6122,-0.1216,-2.56,-0.208,-0.063,True,current weather (19 inputs),15.4503,3
+perfect forecast,5.3628,0.4804,-0.1963,-3.5317,-0.381,-0.048,True,current weather (19 inputs),20.1037,6
+perfect forecast,5.9025,0.3703,-0.4392,-6.925,-0.701,-0.183,True,current weather (19 inputs),24.3977,12

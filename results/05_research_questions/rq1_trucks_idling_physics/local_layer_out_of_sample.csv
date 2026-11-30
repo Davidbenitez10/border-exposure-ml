@@ -1,0 +1,7 @@
+model,reference,RMSE,change_pct,ci95_low,ci95_high,significant
+clock only,+ trucks per hour,2.7454,-0.5083,-0.0482,0.0165,False
++ trucks per hour,clock only,2.7595,0.5109,-0.0165,0.0482,False
++ idling load,clock only,2.7306,-0.5392,-0.0252,-0.001,True
++ idling load,+ trucks per hour,2.7306,-1.0448,-0.0637,0.0015,False
++ trucks per hour + idling load,clock only,2.7468,0.0504,-0.0291,0.0382,False
++ trucks per hour + idling load,+ trucks per hour,2.7468,-0.4582,-0.0224,-0.0025,True

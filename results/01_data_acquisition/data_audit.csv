@@ -1,0 +1,22 @@
+file,rows,duplicate_rows,first,last,missing_hours_inside_span,main_column,share_present,negative_pm25,outside_physical_range
+forecasts/air_quality_forecast_cams.csv,19464,0,2024-01-01 00:00,2026-11-12 23:00,5664,pm2_5,1.0,0,0
+forecasts/satellite_smoke_hms_laredo.csv,811,0,2024-01-01 00:00,2026-11-12 00:00,,smoke_over_laredo,1.0,0,0
+forecasts/weather_forecast_day_ahead.csv,19464,0,2024-01-01 00:00,2026-11-12 23:00,5664,temperature_2m_previous_day1,0.977,0,0
+forecasts/weather_forecast_short_range.csv,19464,0,2024-01-01 00:00,2026-11-12 23:00,5664,temperature_2m,1.0,0,0
+pacific_highway/hourly_2024.csv,8784,0,2024-01-01 00:00,2024-12-31 23:00,0,pm25,0.989,130,0
+pacific_highway/hourly_2025.csv,8760,0,2025-01-01 00:00,2025-12-31 23:00,0,pm25,0.971,89,0
+pacific_highway/truck_counts_hourly.csv,17544,0,2024-01-01 08:00,2026-01-01 07:00,0,trucks_all,0.968,0,0
+peace_bridge/background/hourly_2014.csv,8760,0,2014-01-01 00:00,2014-12-31 23:00,0,pm25,0.341,0,0
+peace_bridge/background/hourly_2015.csv,8760,0,2015-01-01 00:00,2015-12-31 23:00,0,pm25,0.72,4,0
+peace_bridge/hourly_2014.csv,8760,0,2014-01-01 00:00,2014-12-31 23:00,0,pm25,0.382,25,0
+peace_bridge/hourly_2015.csv,8760,0,2015-01-01 00:00,2015-12-31 23:00,0,pm25,0.735,70,0
+peace_bridge/truck_counts_hourly.csv,10224,0,2014-08-01 04:00,2015-10-01 03:00,0,trucks_all,1.0,0,0
+upwind_monitors/south_texas_pm25_hourly.csv,230433,0,2024-01-01 06:00,2026-01-01 05:00,,pm25,1.0,5572,0
+upwind_monitors/south_texas_pm25_sites.csv,14,,,,,latitude,1.0,0,0
+world_trade_bridge/cbp_wait_average_2025.csv,8760,0,2025-01-01 06:00,2026-01-01 05:00,0,wait_lookup_min,1.0,0,0
+world_trade_bridge/cbp_wait_live_2026.csv,1258,0,2026-09-15 01:00,2026-11-06 10:00,0,wait_std_min,0.242,0,0
+world_trade_bridge/clouds_2025.csv,8699,0,2025-01-01 06:00,2025-12-31 05:00,37,clear_sky_fraction,0.999,0,0
+world_trade_bridge/clouds_2026.csv,1608,0,2026-09-01 00:00,2026-11-06 23:00,0,clear_sky_fraction,1.0,0,0
+world_trade_bridge/hourly_2024.csv,8784,0,2024-01-01 06:00,2025-01-01 05:00,0,pm25,0.94,343,0
+world_trade_bridge/hourly_2025.csv,8760,0,2025-01-01 06:00,2026-01-01 05:00,0,pm25,0.933,271,0
+world_trade_bridge/hourly_2026.csv,1608,0,2026-09-01 00:00,2026-11-06 23:00,0,pm25,0.988,14,0

@@ -1,0 +1,4 @@
+node,hours,messages_received_pct,dead_hours,energy_Wh_per_day,battery_min_pct,battery_end_pct,samples_per_day,sensor_error_raw_rmse,sensor_error_calibrated_rmse,forecast_rmse,high_hours,TP,FN,FP,TN,mean_interval_high_hours,mean_interval_clean_hours
+Node 1 - beside CAMS 313 (co-located),1082,97.597,0,1.336,90.362,99.169,238.314,9.095,0.902,2.874,22,18,4,10,1009,2.604,8.417
+Node 2 - truck queue,1082,96.858,0,1.527,85.714,99.169,274.27,9.372,1.008,3.309,28,23,5,23,982,2.031,8.224
+Node 3 - partly shaded,1082,97.412,0,1.272,88.684,99.017,226.447,8.712,0.791,2.656,14,9,5,11,1015,3.462,8.439

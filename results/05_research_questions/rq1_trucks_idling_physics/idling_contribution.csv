@@ -1,0 +1,5 @@
+condition,hours,near_road_pm25,background_pm25,local_layer_measured,idling_contribution,idling_share_pct
+all hours,8626,9.073,7.934,1.139,0.243,2.682
+busy weekday hours (8 am - 6 pm),2755,9.78,7.712,2.069,0.384,3.93
+"busy weekday hours, wind from the plaza",1675,10.556,8.167,2.389,0.565,5.356
+"busy weekday hours, wind from the plaza, wind < 3 m/s",142,11.42,8.759,2.661,1.264,11.072
