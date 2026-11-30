@@ -130,3 +130,20 @@ def test_data_files_are_clean():
     s = A.upwind_sites()
     assert "48-479-0313" not in set(s.site_id)                     # the bridge monitor is not an upwind site
     assert set(s.region) == set(A.REGIONS) and s.km_from_wtb.min() > 100
+
+
+# ----------------------------------------------------------------------------- extra analyses (Nov 2026)
+def test_importance_groups_cover_every_early_warning_input_once():
+    from pm25.extra_analyses import _groups
+    F, feats = wtb_table(1, early_warning=True)
+    G = _groups(feats)
+    cols = [c for v in G.values() for c in v]
+    assert len(feats) == 50 and sorted(cols) == sorted(feats)
+
+
+def test_black_carbon_table_is_hourly_utc_and_aligned():
+    from pm25.extra_analyses import _peace_bridge_bc_table
+    L = _peace_bridge_bc_table()
+    assert str(L.index.tz) == "UTC"
+    assert (L.index.to_series().diff().dropna() == pd.Timedelta(hours=1)).all()
+    assert L.bc_busti.notna().sum() > 3000 and L.trucks_all.notna().sum() > 3000

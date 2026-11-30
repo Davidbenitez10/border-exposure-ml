@@ -125,6 +125,24 @@ def forecast(bundle, X):
                          "alert": bundle["calibrator"].alert(p, X["pm25_now"].values)}, index=X.index)
 
 
+def load_bundle(name="sensor_model_1h"):
+    """Load a saved model. If it was saved by another scikit-learn version (or cannot be read), retrain all three
+    models with the version installed here (a few minutes) and load the new file, so every notebook still runs."""
+    import warnings
+    path = os.path.join(MODELS, f"{name}.joblib")
+    try:
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            b = joblib.load(path)
+        if not any(type(w.message).__name__ == "InconsistentVersionWarning" for w in caught):
+            return b
+        print(f"{name}: saved with another scikit-learn version, retraining with the installed one ...", flush=True)
+    except Exception as e:                                  # missing or unreadable file
+        print(f"{name}: could not load ({type(e).__name__}), retraining ...", flush=True)
+    train_all()
+    return joblib.load(path)
+
+
 def model_card(bundle):
     """Short text description of a trained bundle."""
     c = bundle["calibrator"].describe()

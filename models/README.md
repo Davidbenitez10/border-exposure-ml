@@ -8,9 +8,9 @@
 
 All trained on 2024-01-01 00:00 CST .. 2025-12-31 22:00 CST (16,340 hours), World Trade Bridge, event level 20 µg/m³.
 
-**File format.** Each file is a scikit-learn model saved with `joblib` (xz-compressed). Saved with scikit-learn 1.9.1,
-joblib 1.6.0 and numpy 2.5.3; load them with the same scikit-learn version (`requirements.txt` pins it). If your
-environment has another version, re-create the three files with `pipeline.stage_3_training()` (a few minutes).
+**File format.** Each file is a scikit-learn model saved with `joblib` (xz-compressed), with scikit-learn 1.9.1,
+joblib 1.6.0 and numpy 2.5.3. `pm25.models.load_bundle()` loads it; if your scikit-learn version is different it
+retrains the three models automatically (a few minutes, same data and settings), so Databricks or any laptop works.
 Only load `.joblib` files you produced yourself: loading one runs Python code.
 
 ## Sensor model card

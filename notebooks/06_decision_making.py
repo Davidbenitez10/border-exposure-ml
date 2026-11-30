@@ -102,10 +102,10 @@ for n in ("12_probability_reliability.png", "13_controller_decision_surface.png"
 
 # COMMAND ----------
 
-import joblib
 from pm25 import data_acquisition as A
 from pm25.gateway import predict_next_hour
-bundle = joblib.load(os.path.join(ROOT, "models", "sensor_model_1h.joblib"))
+from pm25.models import load_bundle
+bundle = load_bundle("sensor_model_1h")   # retrains automatically if your scikit-learn version differs
 D = A.load_hourly("world_trade_bridge", (2026,)); D = D.join(A.cbp_average_wait(D.index))
 last30 = D.loc[:"2026-10-15 23:00"].iloc[-30:]
 print(predict_next_hour(last30, bundle, battery_pct=72, state={}))

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# quick code checks (full results are kept)
+results/**/_quick_check/
+
+# secrets: never commit keys (e.g. an EPA AirData API key); put them in Databricks secrets or an env variable
+.env
+*.key
+secrets*

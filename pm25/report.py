@@ -141,6 +141,14 @@ def write():
         L += ["## 6. How far ahead can it forecast?", "",
               Hz.pivot(index="horizon_h", columns="site", values="R2_model").round(2).rename_axis("hours ahead (R²)").to_markdown(), "",
               "![](results/figures/08_forecast_horizons_three_bridges.png)", ""]
+    AI = _r(RQ, "all_inputs_every_horizon", "all_inputs_by_horizon.csv")
+    if AI is not None:
+        t = AI.assign(**{"TP/FN/FP/TN": AI.TP.astype(str) + " / " + AI.FN.astype(str) + " / " + AI.FP.astype(str) + " / " + AI.TN.astype(str)})
+        t = t[["horizon_h", "model", "inputs", "RMSE", "R2", "TP/FN/FP/TN", "recall", "precision", "false_alarm_rate", "recall_fold_sd"]]
+        L += ["### Every input in one model (World Trade Bridge, 2025)", "",
+              "One model with all 56 realistic inputs (sensor inputs + upwind monitors + CAMS + day-ahead weather forecast + "
+              "rain, pressure, mixing height, smoke map) next to the 21-input sensor model and persistence, same folds.", "",
+              t.round(3).to_markdown(index=False), ""]
 
     for title, f, fig in [("## 7. Which extra data improve the forecast", ("extra_data_sources", "extra_data_sources.csv"), "10_extra_data_sources_gain.png"),
                           ("### Upwind monitors and air-quality forecast", ("upwind_monitors_and_air_quality_forecast", "upwind_and_air_quality.csv"), None),

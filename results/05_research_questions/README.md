@@ -6,6 +6,7 @@
 | `rq1_trucks_follow_the_clock/` | How much of the hourly truck count the clock alone explains (real counts, 2 bridges) | `experiments.trucks_follow_the_clock` |
 | `rq1_trucks_local_layer_peace_bridge/` | Do trucks raise the bridge's OWN pollution? Near-road minus background monitor at the Peace Bridge | `experiments.trucks_local_layer` |
 | `rq1_trucks_idling_physics/` | How many µg/m³ do IDLING trucks add? Little's law (arrival rate × wait) ÷ wind speed × wind-from-plaza, fitted to the Peace Bridge local layer; and whether this physics input helps the 1 h forecast at Peace Bridge and Pacific Highway | `experiments.trucks_idling_physics` |
+| `all_inputs_every_horizon/` | Every realistic source in ONE model (56 inputs) at 1, 3, 6, 12, 24 h vs the 21-input sensor model and persistence, with TP/FN/FP/TN and recall spread across rounds | `experiments.all_inputs_every_horizon` |
 | `forecast_horizons_three_bridges/` | How far ahead the model is useful (1-24 h) at the three bridges | `experiments.forecast_horizons` |
 | `weather_inputs/` | Which weather inputs matter, and when | `experiments.weather_inputs` |
 | `perfect_weather_forecast/` | Upper bound: the model is told the weather that really happened | `experiments.perfect_weather_forecast` |
@@ -17,7 +18,7 @@ Cross-bridge truck tests with confusion matrices are in `results/04_model_evalua
 
 **How these tables were made.** All tests use the protocol of `pm25/evaluation.py` (5 time-ordered test blocks,
 training on earlier hours only, paired block bootstrap). The full runs take about 2.5 hours on 2 CPU cores. `rq1_trucks_follow_the_clock`,
-`rq1_trucks_local_layer_peace_bridge`, `rq1_trucks_idling_physics` and `model_comparison_svm` were produced by the packaged code as it stands; the other
+`rq1_trucks_local_layer_peace_bridge`, `rq1_trucks_idling_physics`, `all_inputs_every_horizon` and `model_comparison_svm` were produced by the packaged code as it stands; the other
 tables come from the full development runs of the same tests (15 Nov 2026). In `extra_data_sources`,
 `upwind_monitors_and_air_quality_forecast`, `perfect_weather_forecast` and `weather_inputs` the reference model is the 19
 environmental inputs (the runs were made before the two truck inputs were added; trucks change these errors by less than

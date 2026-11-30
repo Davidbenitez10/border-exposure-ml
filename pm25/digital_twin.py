@@ -25,6 +25,7 @@ from . import embedded_processing as EP
 from . import energy as E
 from .config import MODELS, OUT, TZ, ensure
 from .gateway import predict_next_hour
+from .models import load_bundle
 
 SEED = 7
 NODES = [
@@ -87,7 +88,7 @@ def colocation_calibration(ref, rh, rng, cfg):
 def run(start="2026-09-22", end="2026-11-06", out=None, model_path=None):
     rng = np.random.default_rng(SEED)
     out = ensure(out or OUT["twin"])
-    bundle = joblib.load(model_path or os.path.join(MODELS, "sensor_model_1h.joblib"))
+    bundle = joblib.load(model_path) if model_path else load_bundle("sensor_model_1h")
     D = A.load_hourly("world_trade_bridge", (2026,))
     D = D.join(A.cbp_average_wait(D.index))
     ref = D.pm25.clip(lower=0)

@@ -22,6 +22,7 @@
 | 3 Inputs + models | `pm25/features.py`, `pm25/models.py` | `03_train_models` | `models/*.joblib`, `results/03_model_training/` |
 | 4 Evaluation | `pm25/evaluation.py` | `04_evaluate_models` | `results/04_model_evaluation/` |
 | 5 Research questions | `pm25/experiments.py` | `05_research_questions` | `results/05_research_questions/` |
+| 5b Extra analyses (8-method benchmark, importance by horizon, 50-input model at 1 h, black carbon) | `pm25/extra_analyses.py` | `09_extra_analyses` | `results/05_research_questions/` |
 | 6 Decision making | `pm25/probability.py`, `pm25/controller.py`, `pm25/energy.py`, `pm25/gateway.py` | `06_decision_making` | `results/06_decision_making/` |
 | 7 Digital twin | `pm25/digital_twin.py` | `07_digital_twin` | `results/07_digital_twin/` |
 | 8 Dashboard | `pm25/dashboard.py` | `08_live_dashboard` | `dashboard/` |

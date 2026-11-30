@@ -1,0 +1,36 @@
+horizon_h,group,n_inputs,rmse_increase_pct,base_rmse,persistence_rmse,share_pct
+1,PM2.5 now and recent,5,131.133,3.299,3.798,89.287
+1,Clock,7,2.402,3.299,3.798,1.635
+1,Current weather,7,1.823,3.299,3.798,1.241
+1,Trucks,2,0.048,3.299,3.798,0.033
+1,Upwind monitors,12,9.652,3.299,3.798,6.572
+1,Copernicus forecast,8,1.336,3.299,3.798,0.91
+1,Day-ahead weather,9,0.474,3.299,3.798,0.323
+3,PM2.5 now and recent,5,45.049,4.2,5.049,56.329
+3,Clock,7,3.801,4.2,5.049,4.752
+3,Current weather,7,0.945,4.2,5.049,1.182
+3,Trucks,2,0.002,4.2,5.049,0.002
+3,Upwind monitors,12,21.595,4.2,5.049,27.002
+3,Copernicus forecast,8,6.66,4.2,5.049,8.328
+3,Day-ahead weather,9,1.923,4.2,5.049,2.405
+6,PM2.5 now and recent,5,12.145,4.91,6.189,21.391
+6,Clock,7,3.839,4.91,6.189,6.763
+6,Current weather,7,1.839,4.91,6.189,3.239
+6,Trucks,2,0.137,4.91,6.189,0.242
+6,Upwind monitors,12,24.521,4.91,6.189,43.19
+6,Copernicus forecast,8,10.657,4.91,6.189,18.771
+6,Day-ahead weather,9,3.636,4.91,6.189,6.404
+12,PM2.5 now and recent,5,6.504,5.292,7.316,13.442
+12,Clock,7,3.385,5.292,7.316,6.996
+12,Current weather,7,1.918,5.292,7.316,3.965
+12,Trucks,2,0.044,5.292,7.316,0.09
+12,Upwind monitors,12,10.924,5.292,7.316,22.578
+12,Copernicus forecast,8,16.613,5.292,7.316,34.335
+12,Day-ahead weather,9,8.997,5.292,7.316,18.594
+24,PM2.5 now and recent,5,5.577,5.584,6.987,14.38
+24,Clock,7,0.822,5.584,6.987,2.12
+24,Current weather,7,0.66,5.584,6.987,1.7
+24,Trucks,2,0.29,5.584,6.987,0.747
+24,Upwind monitors,12,2.938,5.584,6.987,7.575
+24,Copernicus forecast,8,15.353,5.584,6.987,39.583
+24,Day-ahead weather,9,13.146,5.584,6.987,33.894

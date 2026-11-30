@@ -8,7 +8,7 @@ one at a time.
   stage_3_training            trains the sensor model (1 h) and the early-warning model (3, 6, 12, 24 h)
   stage_4_evaluation          confusion matrices (TP/TN/FP/FN) with variance: both models at the World Trade
                               Bridge, the Peace Bridge and Pacific Highway, and the 2026 forward test
-  stage_5_research_questions  RQ1 traffic tests, forecast range, weather and data-source tests, SVM comparison
+  stage_5_research_questions  RQ1 traffic tests (incl. idling-truck physics), forecast range, weather and data-source tests, SVM comparison
   stage_6_decision_making     probability reliability, controller behaviour, energy (RQ2)
   stage_7_digital_twin        3 virtual nodes + gateway through fall 2026
   stage_8_dashboard           live World Trade Bridge dashboard (HTML)

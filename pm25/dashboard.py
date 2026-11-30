@@ -25,6 +25,7 @@ from . import data_acquisition as A
 from . import energy as E
 from .config import DASHBOARD, EARLY_WARNING_HORIZONS, MODELS, OUT, TZ, ensure
 from .controller import sun_factor
+from .models import load_bundle
 
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "dashboard_template.html")
 
@@ -66,7 +67,7 @@ def feed():
                     int(P.early_warning_model_alert.iloc[k])] for h, P in ew.items() if pd.notna(P.early_warning_model_forecast.iloc[k])},
             nodes=[[names[j], _v(others[j].battery_pct.get(t), 1), _v(others[j].next_interval_min.get(t)),
                     _v(others[j].pm25_node.get(t))] for j in (1, 2, 3)]))
-    b = joblib.load(os.path.join(MODELS, "sensor_model_1h.joblib"))
+    b = load_bundle("sensor_model_1h")
     c = b["calibrator"]
     s = E.SCENARIOS["careful_firmware"]
     meta = dict(event_level=b["event_level"], cutoff_episode=c.cutoff, cutoff_early_warning=c.cutoff_onset,

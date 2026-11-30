@@ -38,7 +38,7 @@ January-August 2026 is intentionally absent.
 ## Other border crossings (the method on two more crossings, and RQ1 with REAL truck counts)
 | Folder | PM2.5 + weather | Trucks |
 |---|---|---|
-| `peace_bridge/` (Buffalo, NY; 2014-2015) | `hourly_2014/2015.csv` near-road monitor (Busti Ave) + airport weather; `background/hourly_2014/2015.csv` = PM2.5 at the background monitor (PS 198), used for the local-layer test. The near-road study ran Aug 2014 - Sep 2015, so 2014 has PM2.5 in 38 % of hours | `truck_counts_hourly.csv`: real hourly counts both directions (Aug 2014 - Sep 2015) |
+| `peace_bridge/` (Buffalo, NY; 2014-2015) | `hourly_2014/2015.csv` near-road monitor (Busti Ave) + airport weather; `background/hourly_2014/2015.csv` = PM2.5 at the background monitor (PS 198), used for the local-layer test. The near-road study ran Aug 2014 - Sep 2015, so 2014 has PM2.5 in 38 % of hours; `black_carbon_busti_hourly.csv` = black carbon (`bc_busti`, 880 nm, µg/m³) and UV absorption (`uv370_busti`) at the near-road monitor, 7 Aug - 31 Dec 2014 (3,473 hours, NYSDEC Division of Air Resources, shared with the team; local standard time converted to UTC), used by the black-carbon test | `truck_counts_hourly.csv`: real hourly counts both directions (Aug 2014 - Sep 2015) |
 | `pacific_highway/` (Blaine, WA; 2024-2025) | `hourly_2024/2025.csv` | `truck_counts_hourly.csv`: real hourly counts + measured wait (`wait_to_us_min`) |
 
 ## `sources/`

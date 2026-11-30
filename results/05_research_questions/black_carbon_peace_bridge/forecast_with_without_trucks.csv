@@ -1,0 +1,3 @@
+pollutant,test_hours,mean_level,rmse_persistence,rmse_model,rmse_model_with_trucks,trucks_change_pct,trucks_ci95_low,trucks_ci95_high,trucks_significant
+black carbon,2625,0.5955,0.2521,0.2532,0.2532,-0.0092,-0.0014,0.0019,False
+PM2.5,2495,8.2958,1.7796,1.8309,1.833,0.1178,-0.0281,0.0353,False

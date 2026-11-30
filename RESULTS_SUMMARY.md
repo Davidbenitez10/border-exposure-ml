@@ -115,6 +115,28 @@ As a forecast input it still adds no detectable skill at either crossing (larges
 
 ![](results/figures/08_forecast_horizons_three_bridges.png)
 
+### Every input in one model (World Trade Bridge, 2025)
+
+One model with all 56 realistic inputs (sensor inputs + upwind monitors + CAMS + day-ahead weather forecast + rain, pressure, mixing height, smoke map) next to the 21-input sensor model and persistence, same folds.
+
+|   horizon_h | model        |   inputs |   RMSE |     R2 | TP/FN/FP/TN            |   recall |   precision |   false_alarm_rate |   recall_fold_sd |
+|------------:|:-------------|---------:|-------:|-------:|:-----------------------|---------:|------------:|-------------------:|-----------------:|
+|           1 | all_inputs   |       56 |  3.567 |  0.769 | 543 / 176 / 172 / 5879 |    0.755 |       0.759 |              0.028 |            0.223 |
+|           1 | sensor_model |       21 |  3.625 |  0.762 | 557 / 162 / 276 / 5775 |    0.775 |       0.669 |              0.046 |            0.165 |
+|           1 | persistence  |        1 |  4.028 |  0.706 | 533 / 186 / 186 / 5865 |    0.741 |       0.741 |              0.031 |            0.185 |
+|           3 | all_inputs   |       56 |  4.525 |  0.629 | 418 / 297 / 182 / 5843 |    0.585 |       0.697 |              0.03  |            0.288 |
+|           3 | sensor_model |       21 |  4.729 |  0.595 | 509 / 206 / 540 / 5485 |    0.712 |       0.485 |              0.09  |            0.3   |
+|           3 | persistence  |        1 |  5.472 |  0.458 | 439 / 276 / 274 / 5751 |    0.614 |       0.616 |              0.046 |            0.218 |
+|           6 | all_inputs   |       56 |  5.06  |  0.538 | 253 / 458 / 56 / 5953  |    0.356 |       0.819 |              0.009 |            0.247 |
+|           6 | sensor_model |       21 |  5.57  |  0.439 | 446 / 265 / 455 / 5554 |    0.627 |       0.495 |              0.076 |            0.354 |
+|           6 | persistence  |        1 |  6.712 |  0.186 | 362 / 349 / 353 / 5656 |    0.509 |       0.506 |              0.059 |            0.178 |
+|          12 | all_inputs   |       56 |  5.475 |  0.458 | 227 / 484 / 71 / 5908  |    0.319 |       0.762 |              0.012 |            0.262 |
+|          12 | sensor_model |       21 |  6.342 |  0.273 | 426 / 285 / 605 / 5374 |    0.599 |       0.413 |              0.101 |            0.358 |
+|          12 | persistence  |        1 |  7.807 | -0.102 | 320 / 391 / 390 / 5589 |    0.45  |       0.451 |              0.065 |            0.22  |
+|          24 | all_inputs   |       56 |  5.687 |  0.42  | 279 / 435 / 125 / 5791 |    0.391 |       0.691 |              0.021 |            0.213 |
+|          24 | sensor_model |       21 |  6.933 |  0.138 | 380 / 334 / 615 / 5301 |    0.532 |       0.382 |              0.104 |            0.356 |
+|          24 | persistence  |        1 |  7.501 | -0.008 | 293 / 421 / 418 / 5498 |    0.41  |       0.412 |              0.071 |            0.197 |
+
 ## 7. Which extra data improve the forecast
 
 % change in forecast error (negative = better):
@@ -216,3 +238,93 @@ Fall 2026 (frozen model):
 
 ![](results/figures/15_digital_twin_nodes.png)
 
+## 11. Extra analyses for the final presentation (Nov 2026)
+
+Module `pm25/extra_analyses.py`, notebook `notebooks/09_extra_analyses.py`, run with `python run_pipeline.py --extra`
+(~25 min). Tables in `results/05_research_questions/<name>/`.
+
+### Benchmark of 8 methods (`model_benchmark_methods/`)
+Same 21 inputs, 1 h ahead, 5 time-ordered test blocks. `ap20` = average precision for hours >= 20 µg/m³.
+
+Test 2025 (train on 2024 + earlier 2025):
+
+| model            |   rmse |   vs_persistence_pct |   rmse_polluted_hours |   ap20 |
+|:-----------------|-------:|---------------------:|----------------------:|-------:|
+| RF+GB (ours)     |  3.624 |               10.032 |                 6.583 |  0.845 |
+| RF+LightGBM      |  3.626 |                9.97  |                 6.615 |  0.843 |
+| XGBoost          |  3.658 |                9.174 |                 6.66  |  0.838 |
+| LightGBM         |  3.665 |                8.998 |                 6.664 |  0.837 |
+| Neural net (MLP) |  3.686 |                8.49  |                 6.807 |  0.841 |
+| Ridge            |  3.73  |                7.378 |                 6.705 |  0.841 |
+| SVR (RBF)        |  3.885 |                3.536 |                 7.501 |  0.833 |
+| Persistence      |  4.028 |                0     |                 6.578 |  0.822 |
+| KNN (k=20)       |  4.409 |               -9.468 |                 8.451 |  0.789 |
+
+Stress test, test 2024-2025 (the first block trains on only ~4 months):
+
+| model            |   rmse |   vs_persistence_pct |   rmse_polluted_hours |   ap20 |
+|:-----------------|-------:|---------------------:|----------------------:|-------:|
+| RF+GB (ours)     |  3.667 |                7.034 |                 6.513 |  0.9   |
+| RF+LightGBM      |  3.695 |                6.325 |                 6.481 |  0.9   |
+| Neural net (MLP) |  3.711 |                5.933 |                 6.387 |  0.899 |
+| Ridge            |  3.773 |                4.36  |                 6.069 |  0.897 |
+| XGBoost          |  3.785 |                4.054 |                 6.482 |  0.894 |
+| LightGBM         |  3.817 |                3.246 |                 6.59  |  0.897 |
+| Persistence      |  3.945 |                0     |                 6.007 |  0.889 |
+| KNN (k=20)       |  4.658 |              -18.087 |                 8.595 |  0.859 |
+| SVR (RBF)        |  4.855 |              -23.067 |                10.001 |  0.875 |
+
+Random Forest + Gradient Boosting is the most accurate in both tests and holds up best when training data are scarce;
+the boosting libraries alone (LightGBM, XGBoost) drop to 3-4 % better than persistence in the stress test.
+
+### All three models vs persistence at every horizon (`early_warning_model_1h/` + stage 4 + `all_inputs_every_horizon/`)
+Typical miss (RMSE, µg/m³), 2025 test hours:
+
+|   hours ahead |   persistence |   21 inputs (sensor model) |   50 inputs (early-warning model) |   56 inputs (all inputs) |
+|--------------:|--------------:|---------------------------:|----------------------------------:|-------------------------:|
+|             1 |          4.03 |                       3.62 |                              3.57 |                     3.57 |
+|             3 |          5.47 |                       4.73 |                              4.52 |                     4.52 |
+|             6 |          6.71 |                       5.57 |                              5.07 |                     5.06 |
+|            12 |          7.81 |                       6.34 |                              5.47 |                     5.48 |
+|            24 |          7.5  |                       6.93 |                              5.68 |                     5.69 |
+
+At 1 h all three are ~10-11 % better than persistence; further ahead the 21-input model falls behind and the 50- and
+56-input models stay ~30 % better at 12 h. The 56-input model adds almost nothing over the 50-input model.
+50-input model at 1 h: TP 536 · FN 183 · FP 186 · TN 5865, precision 74 %,
+recall 75 %, 59 of 186 spike starts warned.
+
+### What drives the forecast (`input_importance_by_horizon/`)
+Share of the 50-input model's skill per input group (%, grouped permutation importance; train before May 2025, test
+May-Dec 2025):
+
+| group                |   1 h |   3 h |   6 h |   12 h |   24 h |
+|:---------------------|------:|------:|------:|-------:|-------:|
+| PM2.5 now and recent |  89.3 |  56.3 |  21.4 |   13.4 |   14.4 |
+| Upwind monitors      |   6.6 |  27   |  43.2 |   22.6 |    7.6 |
+| Copernicus forecast  |   0.9 |   8.3 |  18.8 |   34.3 |   39.6 |
+| Day-ahead weather    |   0.3 |   2.4 |   6.4 |   18.6 |   33.9 |
+| Clock                |   1.6 |   4.8 |   6.8 |    7   |    2.1 |
+| Current weather      |   1.2 |   1.2 |   3.2 |    4   |    1.7 |
+| Trucks               |   0   |   0   |   0.2 |    0.1 |    0.7 |
+
+One hour ahead the current PM2.5 does almost all the work; at 6 h the upwind monitors lead; at 12-24 h the Copernicus
+air-quality forecast and the day-ahead weather forecast carry about three quarters of the skill. Trucks stay near 0.
+
+### Black carbon and trucks at the Peace Bridge (`black_carbon_peace_bridge/`)
+Aug-Dec 2014, 1 h ahead, same model, with and without hourly truck counts:
+
+| pollutant    |   test_hours |   rmse_persistence |   rmse_model |   rmse_model_with_trucks |   trucks_change_pct |   trucks_ci95_low |   trucks_ci95_high | trucks_significant   |
+|:-------------|-------------:|-------------------:|-------------:|-------------------------:|--------------------:|------------------:|-------------------:|:---------------------|
+| black carbon |         2625 |             0.2521 |       0.2532 |                   0.2532 |             -0.0092 |           -0.0014 |             0.0019 | False                |
+| PM2.5        |         2495 |             1.7796 |       1.8309 |                   1.833  |              0.1178 |           -0.0281 |             0.0353 | False                |
+
+| pollutant    |   r_trucks_vs_level |   r2_trucks_vs_level |   r_truck_surprise_vs_next_hour_change |   clock_explains_truck_counts_r2 |
+|:-------------|--------------------:|---------------------:|---------------------------------------:|---------------------------------:|
+| black carbon |               0.419 |                0.176 |                                 -0.018 |                            0.767 |
+| PM2.5        |               0.066 |                0.004 |                                  0.003 |                            0.767 |
+
+Black carbon (a diesel marker) follows the trucks far more closely than PM2.5 (r = 0.42 vs
+0.07; 18 % vs 0.4 % of the variation), but truck counts still do not improve the
+next-hour forecast of either: the clock explains 77 % of the counts and the unexpected part of the
+traffic has no link to the next-hour change. A black-carbon sensor is the right tool to MEASURE the truck impact
+(exposure, before/after the expansion), not to improve the forecast. Only ~4.5 months of data, so treat as preliminary.

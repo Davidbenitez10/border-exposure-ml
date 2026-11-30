@@ -16,6 +16,7 @@ results/05_research_questions/<test name>/.
        perfect_weather_forecast()  upper bound: give the model the weather that really happened later
        extra_data_sources()        rain, pressure, mixing height, satellite smoke, weather forecasts
        upwind_and_air_quality()    upwind PM2.5 monitors and the CAMS air-quality forecast
+       all_inputs_every_horizon()  every realistic source in ONE model, at 1/3/6/12/24 h, with confusion matrices
   Model choice
        model_comparison_svm()      Support Vector Machine vs our Random Forest + Gradient Boosting
 
@@ -340,6 +341,53 @@ def trucks_idling_physics(quick=False, out=None):
     return summary, oos, contrib, FC
 
 
+def all_inputs_every_horizon(horizons=(1, 3, 6, 12, 24), quick=False, out=None):
+    """ONE input set with every realistic source together, tested at every horizon (World Trade Bridge, 2025),
+    next to the 21-input sensor model on the same folds. Full evaluation: error, confusion matrix, variance.
+
+    'All inputs' = sensor model (21: clock, PM2.5 history, current weather, trucks)
+                 + upwind monitors (12) + CAMS air-quality forecast (8) + weather forecast issued the day before (~9)
+                 + rain, air pressure and its 3-h change, mixing height (weather-model values for the current hour)
+                 + yesterday's satellite smoke map.
+    Left out on purpose: the short-range weather forecast for the target hour (a best case that would not be
+    available in real time)."""
+    from .evaluation import all_scores, paired_differences
+    from .evaluation import cross_validate as ev_cv
+    out = ensure(out or _dir("all_inputs_every_horizon", quick))
+    reps = 50 if quick else 300
+    D = A.load_wtb()
+    rows, diffs = [], []
+    for h in (horizons[:1] if quick else horizons):
+        F = build_features(D, horizon=h)
+        ew = add_early_warning_inputs(F, h, upwind=True, air_quality=True, weather_fcst=True)
+        sr = A.weather_forecast(F.index, "short_range")
+        F["rain_1h"] = sr.get("precipitation"); F["rain_3h"] = F.rain_1h.rolling(3, min_periods=1).sum()
+        F["pressure"] = sr.get("pressure_msl"); F["pressure_change_3h"] = F.pressure - F.pressure.shift(3)
+        F["mixing_height"] = sr.get("boundary_layer_height").fillna(-1)      # archive starts Sep 2024; -1 = unknown
+        F = F.join(A.satellite_smoke(F.index))
+        extra_now = ["rain_1h", "rain_3h", "pressure", "pressure_change_3h", "mixing_height", "smoke_yesterday"]
+        allf = list(dict.fromkeys(SENSOR_FEATURES + ew + extra_now))
+        P = ev_cv(F, allf, horizon=h, name="all_inputs", extra={"sensor_model": SENSOR_FEATURES},
+                  n_folds=2 if quick else 5)
+        for m in ("all_inputs", "sensor_model", "persistence"):
+            s = all_scores(P, m)
+            fold = [all_scores(g, m) for _, g in P.groupby("fold")]
+            rows.append(dict(horizon_h=h, model=m, inputs=len(allf) if m == "all_inputs" else (21 if m == "sensor_model" else 1),
+                             RMSE=s["RMSE"], R2=s["R2"], TP=s["TP"], FN=s["FN"], FP=s["FP"], TN=s["TN"],
+                             recall=s["recall_TPR"], precision=s["precision"], false_alarm_rate=s["false_alarm_rate_FPR"],
+                             F1=s["F1"], early_warnings_caught=s["early_warnings_caught"],
+                             recall_fold_sd=float(np.nanstd([f["recall_TPR"] for f in fold], ddof=1)),
+                             recall_fold_min=float(np.nanmin([f["recall_TPR"] for f in fold])),
+                             recall_fold_max=float(np.nanmax([f["recall_TPR"] for f in fold]))))
+        d = paired_differences(P, [("all_inputs", "sensor_model"), ("all_inputs", "persistence")],
+                               metrics=("RMSE", "recall_TPR", "false_alarm_rate_FPR", "F1"), reps=reps)
+        diffs.append(d.assign(horizon_h=h))
+        pd.DataFrame(rows).round(4).to_csv(os.path.join(out, "all_inputs_by_horizon.csv"), index=False)
+        pd.concat(diffs).round(4).to_csv(os.path.join(out, "paired_differences.csv"), index=False)
+        pd.DataFrame({"input": allf}).to_csv(os.path.join(out, "input_list.csv"), index=False)
+    return pd.DataFrame(rows)
+
+
 # ============================================================================= forecast range
 def forecast_horizons(horizons=(1, 2, 3, 6, 9, 12, 18, 24), quick=False, out=None):
     """How far ahead the model is useful at each bridge (sensor-model inputs, no trucks so the 3 sites compare)."""
@@ -500,7 +548,7 @@ def model_comparison_svm(quick=False, out=None):
 
 
 ALL_TESTS = [trucks_follow_the_clock, trucks_local_layer, trucks_idling_physics, traffic_with_without, forecast_horizons, weather_inputs,
-             perfect_weather_forecast, extra_data_sources, upwind_and_air_quality, model_comparison_svm]
+             perfect_weather_forecast, extra_data_sources, upwind_and_air_quality, all_inputs_every_horizon, model_comparison_svm]
 
 
 def run_all(quick=False):
